@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Xablau Encode: transforme mensagens em sequências do vocabulário Xablau. Uma experiência experimental que funciona direto no navegador.">
+  <meta name="theme-color" content="#151b22">
+  <title>Xablau Encode</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Xablau Encode — início">
+      <span class="brand-mark" aria-hidden="true">X/</span>
+      <span class="brand-name">Xablau <span>Encode</span></span>
+    </a>
+    <span class="header-note">Ferramenta experimental</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Codificação local · Sem servidor</p>
+      <h1 id="page-title">Uma mensagem comum.<br><span>Um resultado nada comum.</span></h1>
+      <p class="hero-description">
+        Transforme seu texto em uma sequência de palavras do vocabulário Xablau.
+        Escolha uma chave, codifique e compartilhe o resultado.
+      </p>
+    </section>
+
+    <section class="workspace" aria-label="Ferramenta de codificação e decodificação">
+      <div class="workspace-heading">
+        <div>
+          <p class="section-index">01 / CONVERSOR</p>
+          <h2>Seu texto, suas regras.</h2>
+        </div>
+        <span class="local-indicator"><span></span> Processamento no navegador</span>
+      </div>
+
+      <div class="converter-card">
+        <div class="mode-switch" role="group" aria-label="Modo de operação">
+          <button class="mode-button is-active" id="encodeTab" type="button" data-mode="encode" aria-pressed="true">
+            <span class="mode-number">A</span> Codificar
+          </button>
+          <button class="mode-button" id="decodeTab" type="button" data-mode="decode" aria-pressed="false">
+            <span class="mode-number">B</span> Decodificar
+          </button>
+        </div>
+
+        <div class="form-field key-field">
+          <label for="key">Chave de acesso</label>
+          <input id="key" name="key" type="text" value="XABLAU" autocomplete="off" spellcheck="false" aria-describedby="keyHelp">
+          <p class="field-help" id="keyHelp">Use a mesma chave nos dois lados da conversa.</p>
+        </div>
+
+        <div class="form-field">
+          <label for="inputText" id="inputLabel">Mensagem original</label>
+          <textarea id="inputText" name="message" rows="6" placeholder="Digite ou cole sua mensagem aqui..." spellcheck="false"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" id="runButton" type="button">
+            <span id="runButtonText">Codificar mensagem</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="button button-secondary" id="clearButton" type="button">Limpar campos</button>
+        </div>
+
+        <div class="output-heading">
+          <label for="outputText" id="outputLabel">Resultado codificado</label>
+          <button class="copy-button" id="copyButton" type="button" disabled>Copiar resultado</button>
+        </div>
+        <textarea class="output-area" id="outputText" rows="6" readonly placeholder="O resultado aparecerá aqui..."></textarea>
+        <p class="feedback" id="feedback" role="status" aria-live="polite">Pronto para começar.</p>
+      </div>
+
+      <p class="privacy-note">
+        <span class="privacy-icon" aria-hidden="true">◎</span>
+        O processamento acontece localmente. Nenhum texto ou chave é enviado para um servidor.
+      </p>
+    </section>
+
+    <section class="details" aria-labelledby="how-title">
+      <div class="details-heading">
+        <p class="section-index">02 / POR TRÁS DO CÓDIGO</p>
+        <h2 id="how-title">Como funciona</h2>
+        <p>O Xablau Encode combina três etapas para transformar a mensagem em uma sequência de palavras.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <h3>Combinação com a chave</h3>
+          <p>Os bytes da mensagem são combinados com os bytes da chave por meio de uma operação XOR.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <h3>Conversão para Base64</h3>
+          <p>O resultado da combinação é convertido para Base64, preparando os dados para a próxima etapa.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <h3>Vocabulário Xablau</h3>
+          <p>Cada símbolo do Base64 é substituído por uma palavra. A associação depende da chave escolhida.</p>
+        </article>
+      </div>
+
+      <aside class="disclaimer">
+        <span class="disclaimer-mark" aria-hidden="true">!</span>
+        <p><strong>Importante:</strong> este projeto é experimental e foi feito para diversão. O método utilizado não é criptografia segura e não deve ser usado para proteger informações sensíveis.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand">Xablau Encode <span> / </span> Projeto experimental</span>
+    <span>Feito para codificar ideias — e causar alguma confusão.</span>
+  </footer>
+</body>
+</html>

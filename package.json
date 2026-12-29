@@ -1,0 +1,10 @@
+{
+  "name": "xablau-encode",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ferramenta experimental de codificação de mensagens com o vocabulário Xablau.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
